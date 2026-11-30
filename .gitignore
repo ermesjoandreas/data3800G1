@@ -20,3 +20,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Trained models (made by notebooks/02_modelling.ipynb)
+models/

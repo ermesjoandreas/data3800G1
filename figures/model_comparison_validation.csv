@@ -1,0 +1,11 @@
+features,model,accuracy,precision,recall,F1,F1 (no visit),ROC AUC
+base,Baseline (most frequent),0.716,0.716,1.0,0.835,0.0,0.5
+base,Logistic regression,0.644,0.818,0.647,0.723,0.504,0.692
+base,Decision tree,0.669,0.803,0.714,0.756,0.488,0.663
+base,Random forest,0.656,0.821,0.665,0.735,0.511,0.699
+base,k-NN (k=51),0.727,0.75,0.928,0.83,0.312,0.694
+base + alcohol,Baseline (most frequent),0.716,0.716,1.0,0.835,0.0,0.5
+base + alcohol,Logistic regression,0.644,0.817,0.648,0.723,0.502,0.692
+base + alcohol,Decision tree,0.663,0.805,0.699,0.748,0.49,0.662
+base + alcohol,Random forest,0.657,0.82,0.667,0.736,0.51,0.704
+base + alcohol,k-NN (k=51),0.728,0.745,0.942,0.832,0.28,0.693
