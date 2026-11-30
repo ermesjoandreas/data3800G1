@@ -1,8 +1,8 @@
 ,0
-alcfreq,0.0009
-alcwknd,0.0014
-alcbnge,0.0014
-alcwkdy,0.0028
-gndr,0.0361
-agea,0.0877
-cntry,0.0996
+alcbnge,0.0004
+alcwkdy,0.0013
+alcfreq,0.0014
+alcwknd,0.0028
+gndr,0.0334
+cntry,0.0632
+agea,0.0927
