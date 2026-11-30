@@ -36,10 +36,24 @@ This leaves only Spain and Portugal in the "Sør" (South) region. Israel is kept
 ```
 data/raw/          original ESS files, never edited (not in git)
 data/processed/    cleaned data produced by the code (not in git)
-src/               pipeline code (loading, cleaning, analysis)
-notebooks/         exploration
-figures/           figures produced by the code
+notebooks/         the pipeline: data, modelling, GenAI (run these)
+src/               the same data steps as plain scripts
+models/            trained model written by 02_modelling (not in git)
+figures/           figures and tables produced by the code
 ```
+
+## Environment
+
+Tested with:
+
+| Component | Version |
+|---|---|
+| Python | 3.12.14 |
+| pandas | 3.0.6 |
+| numpy | 2.5.4 |
+| scikit-learn | 1.9.1 |
+| requests | 2.34.2 |
+| Ollama | 0.34.3, model `gemma4:e4b` |
 
 ## Setup
 
@@ -49,9 +63,33 @@ source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
+For the GenAI notebook, install [Ollama](https://ollama.com) and download the model once:
+
+```bash
+ollama pull gemma4:e4b
+```
+
+Ollama runs locally, so no API key or internet connection is needed. If Ollama is not running, `03_genai.ipynb` still runs and prints the model's numbers without the written explanation.
+
 ## Running the pipeline
 
-Run from the project folder (`data3800G1/`):
+Start Jupyter from the project folder (`data3800G1/`) and run the notebooks in order, each with **Restart & Run All**:
+
+```bash
+jupyter notebook
+```
+
+| Notebook | What it does | Reads | Writes |
+|---|---|---|---|
+| `01_data.ipynb` | Loads both ESS rounds, cleans them, keeps shared countries, explores alcohol and GP visits | `data/raw/*.csv` | `data/processed/ess*_renset.csv`, `figures/` |
+| `02_modelling.ipynb` | Baseline against logistic regression, decision tree, random forest and k-NN, with and without alcohol features; confusion matrix and feature importance | `data/processed/ess_renset.csv` | `models/gp_visit_model.joblib`, `figures/` |
+| `03_genai.ipynb` | Predicts for one person and has a local language model explain the prediction in plain language | `models/gp_visit_model.joblib` | nothing |
+
+Each notebook depends on the one before it. The split into train, validation and test uses a fixed `random_state`, so the results are the same on every run.
+
+### Running the data steps as scripts
+
+The scripts in `src/` do the same as `01_data.ipynb`. Run from the project folder:
 
 ```bash
 python src/3_innlesing.py           # inspect missing-value codes in round 11 (changes nothing)
@@ -61,7 +99,7 @@ python src/6_visualisering.py       # figure: GP visits by age and alcohol use
 python src/6_visualisering_land.py  # figure: drinkers vs non-drinkers per country
 ```
 
-`4_rensing.py` writes three files to `data/processed/`:
+`4_rensing.py` and `01_data.ipynb` write the same three files to `data/processed/`:
 
 | File | Contents |
 |---|---|
@@ -74,7 +112,7 @@ The exploration and figure scripts read `ess_renset.csv`, so they use both round
 ## Workflow
 
 - Work on your own branch and merge into `main` with a pull request.
-- Shared code goes in `src/`. Notebooks are personal, so name them after yourself or the task to avoid merge conflicts.
+- The numbered notebooks (`01_`, `02_`, `03_`) are the shared pipeline. Personal notebooks get your name or the task in the file name, to avoid merge conflicts.
 - Never commit anything in `data/`.
 
 ## Group
