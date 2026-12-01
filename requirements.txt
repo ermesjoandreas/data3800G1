@@ -4,4 +4,6 @@ matplotlib
 scikit-learn
 statsmodels
 jupyter
-requests
+joblib
+fastapi
+uvicorn

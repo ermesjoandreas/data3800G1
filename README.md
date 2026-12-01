@@ -109,6 +109,41 @@ python src/6_visualisering_land.py  # figure: drinkers vs non-drinkers per count
 
 The exploration and figure scripts read `ess_renset.csv`, so they use both rounds together unless you filter on `essround`.
 
+## Models and API
+
+Run `notebooks/02_modelling.ipynb` to train the models. It saves all ten trained pipelines (five models × two feature sets) to `models/`, plus `models/manifest.json` with their validation scores. `models/` is not in git, so each person runs the notebook once.
+
+Start the API from the project folder:
+
+```bash
+uvicorn src.service.app:app --reload
+```
+
+Interactive docs are at http://127.0.0.1:8000/docs.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | status and number of loaded models |
+| `GET /models` | all models with validation scores, and which one is best |
+| `GET /models/{id}` | one model |
+| `POST /predict?model={id}` | predict for one person (default: best model) |
+| `POST /predict/batch?model={id}` | predict for a list of people |
+| `POST /predict/compare` | run one person through every model |
+
+Example body: `{"agea": 45, "gndr": 2, "cntry": "NO", "alcfreq": 4, "alcbnge": 4, "alcwkdy": 0, "alcwknd": 24}`. The alcohol fields are optional.
+
+### Running the API in Docker
+
+The image contains only the API code and the trained models, so run the notebook first. The models are copied in at build time, so rebuild after retraining.
+
+```bash
+docker compose up --build -d     # build and start on http://localhost:8000
+docker compose logs -f           # follow the logs
+docker compose down              # stop
+```
+
+`src/service/requirements.txt` pins the package versions inside the container. scikit-learn, numpy, scipy and joblib must match the versions the models were trained with (`sklearn_version` in `models/manifest.json`). If you train with newer versions, update the pins.
+
 ## Workflow
 
 - Work on your own branch and merge into `main` with a pull request.

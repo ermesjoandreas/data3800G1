@@ -1,3 +1,3 @@
 ,accuracy,precision,recall,F1,F1 (no visit),ROC AUC
 Baseline,0.75,0.75,1.0,0.857,0.0,0.5
-Random forest,0.625,0.831,0.628,0.715,0.45,0.665
+Random forest,0.625,0.831,0.627,0.715,0.451,0.665
