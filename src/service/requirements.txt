@@ -1,0 +1,12 @@
+# Runtime dependencies for the API container.
+# scikit-learn, numpy, scipy and joblib must match the versions the models in models/ were
+# trained with (see "sklearn_version" in models/manifest.json), or loading the .joblib files can fail.
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.8.0

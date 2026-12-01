@@ -1,0 +1,6 @@
+# Only src/service/ and models/ go into the image
+*
+!src/service/app.py
+!src/service/requirements.txt
+!models/
+models/.ipynb_checkpoints
